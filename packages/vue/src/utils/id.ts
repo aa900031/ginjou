@@ -1,13 +1,13 @@
 import type { App } from 'vue-demi'
 import { injectLocal, provideLocal } from '@vueuse/shared'
-import { isGreaterOrEqual } from 'verkit'
+import { isGreaterThanOrEqual } from 'verkit'
 import { getCurrentInstance, useId, version } from 'vue-demi'
 
 const KEY = Symbol('@ginjou/use-id')
 
 type UseIdFn = () => string
 
-const defaultUseId: UseIdFn = isGreaterOrEqual(version, '3.5.0') ? useId : useAppId
+const defaultUseId: UseIdFn = isGreaterThanOrEqual(version, '3.5.0') ? useId : useAppId
 
 export function defineUseId(
 	fn: UseIdFn,
