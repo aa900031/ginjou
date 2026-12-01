@@ -25,6 +25,8 @@ describe('useGetManyByOne', () => {
 		})
 
 		expect(unref(result.records)).toEqual(MockPosts)
+		expect(result.state.status).toBe('success')
+		expect(result.state.data?.data).toEqual(MockPosts)
 		expect(getOne).toHaveBeenCalledTimes(2)
 		expect(getOne).toHaveBeenNthCalledWith(1, {
 			resource: 'posts',
@@ -100,6 +102,7 @@ describe('useGetManyByOne', () => {
 		await vi.waitFor(() => {
 			expect(unref(result.records)).toEqual([MockPosts[1]])
 		})
+		expect(result.state.data?.data).toEqual([MockPosts[1]])
 
 		expect(getOne).toHaveBeenCalledTimes(2)
 		expect(getOne).toHaveBeenLastCalledWith({
