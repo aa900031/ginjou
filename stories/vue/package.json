@@ -34,7 +34,7 @@
 		"@storybook/addon-docs": "^10.6.8",
 		"@storybook/addon-links": "^10.6.8",
 		"@storybook/vue3-vite": "^10.6.8",
-		"@tanstack/vue-query": "^5.108.3",
+		"@tanstack/vue-query": "^5.108.4",
 		"@vitejs/plugin-vue": "^6.0.11",
 		"msw": "^2.15.0",
 		"reka-ui": "^2.11.0",
