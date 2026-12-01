@@ -65,7 +65,7 @@ export function useCanAccess<
 			...unref(props.queryOptions),
 			queryKey,
 			queryFn,
-			enabled: () => unref(enabledFn),
+			enabled: () => unref(enabledFn) as any, // FIXME: vue-query resolves this getter to a query-core enabled callback at runtime.
 			retry: false,
 		})),
 		queryClient,

@@ -99,6 +99,9 @@ export function useGetManyByOne<
 	)
 
 	return {
+		get state() {
+			return unref(queries)
+		},
 		data: toRef(() => unref(queries).data),
 		dataUpdatedAt: toRef(() => unref(queries).dataUpdatedAt),
 		error: toRef(() => unref(queries).error) as Ref<TError> | Ref<null>, // FIXME: type

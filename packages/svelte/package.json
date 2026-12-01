@@ -58,7 +58,7 @@
 		"@ginjou/tsconfig": "workspace:*",
 		"@ginjou/tsdown-config": "workspace:*",
 		"@sveltejs/vite-plugin-svelte": "7.3.1",
-		"@tanstack/svelte-query": "6.4.6",
+		"@tanstack/svelte-query": "6.4.7",
 		"svelte": "^5.59.1"
 	}
 }
