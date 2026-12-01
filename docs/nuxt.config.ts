@@ -31,6 +31,10 @@ export default defineNuxtConfig({
 		},
 	},
 	vite: {
+		ssr: {
+			// Keep YAML's CommonJS Node entry out of the Mermaid SSR bundle.
+			external: ['yaml'],
+		},
 		optimizeDeps: {
 			include: [
 				'mermaid',
@@ -39,6 +43,7 @@ export default defineNuxtConfig({
 	},
 	site: {
 		name: 'Ginjou',
+		url: 'https://ginjou.pages.dev',
 	},
 	css: [
 		'~/assets/css/main.css',
