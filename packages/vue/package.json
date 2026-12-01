@@ -71,7 +71,7 @@
 		"@ginjou/tsconfig": "workspace:*",
 		"@ginjou/tsdown-config": "workspace:*",
 		"@ginjou/vite-config": "workspace:*",
-		"@tanstack/vue-query": "^5.108.3",
+		"@tanstack/vue-query": "^5.108.4",
 		"@testing-library/vue": "^8.1.0",
 		"vue": "^3.5.46"
 	}
