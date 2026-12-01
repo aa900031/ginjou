@@ -1,6 +1,6 @@
 import { addImports, addPlugin, createResolver, defineNuxtModule, getNuxtVersion } from '@nuxt/kit'
 import { getPackageInfoSync, isPackageExists } from 'local-pkg'
-import { isGreaterOrEqual as isVersionGreaterOrEqual, satisfies as isVersionSatisfies } from 'verkit'
+import { isGreaterThanOrEqual as isVersionGreaterOrEqual, satisfies as isVersionSatisfies } from 'verkit'
 import ImportListForAsync from './imports/async'
 import ImportListForGinjou from './imports/ginjou'
 import ImportListForTanstackQuery from './imports/tanstack-query'

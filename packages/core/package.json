@@ -32,10 +32,7 @@
 					"types": "./dist/index.d.ts",
 					"default": "./dist/index.js"
 				},
-				"require": {
-					"types": "./dist/index.d.cts",
-					"default": "./dist/index.cjs"
-				}
+				"require": "./dist/index.cjs"
 			},
 			"./package.json": "./package.json"
 		}
@@ -49,7 +46,7 @@
 		"@tanstack/query-core": "^5.*.*"
 	},
 	"dependencies": {
-		"es-toolkit": "^1.52.0",
+		"es-toolkit": "^1.53.2",
 		"regexparam": "^3.0.0",
 		"tanstack-query-callbacks": "^0.3.2",
 		"type-fest": "^4.41.0"

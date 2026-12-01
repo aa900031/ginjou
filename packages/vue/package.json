@@ -32,10 +32,7 @@
 					"types": "./dist/index.d.ts",
 					"default": "./dist/index.js"
 				},
-				"require": {
-					"types": "./dist/index.d.cts",
-					"default": "./dist/index.cjs"
-				}
+				"require": "./dist/index.cjs"
 			},
 			"./package.json": "./package.json"
 		}
@@ -64,7 +61,7 @@
 		"@vueuse/shared": "^10.11.1",
 		"tanstack-query-callbacks": "^0.3.2",
 		"type-fest": "^4.41.0",
-		"verkit": "^0.4.0",
+		"verkit": "^0.5.0",
 		"vue-demi": "latest"
 	},
 	"devDependencies": {
