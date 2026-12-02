@@ -63,7 +63,7 @@ importers:
         specifier: ^12.11.1
         version: 12.11.1
       docus:
-        specifier: ^5.15.0
+        specifier: ^5.15.1
         version: 5.15.1(04d14b6a3d70a32eea66c600b3958db4)
       h3:
         specifier: ^1.15.11

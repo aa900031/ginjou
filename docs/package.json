@@ -10,7 +10,7 @@
 	"dependencies": {
 		"@barzhsieh/nuxt-content-mermaid": "^2.2.3",
 		"better-sqlite3": "^12.11.1",
-		"docus": "^5.15.0",
+		"docus": "^5.15.1",
 		"h3": "^1.15.11",
 		"nuxt": "^4.7.0",
 		"tailwindcss": "^4.3.5"
