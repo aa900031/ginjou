@@ -66,6 +66,6 @@
 		"@ginjou/vite-config": "workspace:*",
 		"@ginjou/vue": "workspace:^",
 		"vue": "^3.5.46",
-		"vue-router": "^5.5.1"
+		"vue-router": "^5.5.3"
 	}
 }
