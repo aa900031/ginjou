@@ -51,6 +51,6 @@
 		"@ginjou/tsconfig": "workspace:*",
 		"@ginjou/tsdown-config": "workspace:*",
 		"@ginjou/vite-config": "workspace:*",
-		"@supabase/supabase-js": "^2.119.2"
+		"@supabase/supabase-js": "^2.120.0"
 	}
 }
