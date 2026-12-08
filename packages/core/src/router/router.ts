@@ -13,6 +13,7 @@ export interface RouterGoParams<
 	to?: string
 	type?: RouterGoTypeValues
 	query?: Record<string, string | number | null | undefined>
+	/** Without the leading `#`; adapters add it. */
 	hash?: string
 	keepHash?: boolean
 	keepQuery?: boolean
@@ -36,6 +37,7 @@ export interface RouterLocation<
 	 */
 	params?: Record<string, string | string[]>
 	query?: Record<string, string | null | ((string | null)[])>
+	/** Without the leading `#`. */
 	hash?: string
 	meta?: TMeta
 }
