@@ -26,11 +26,8 @@ export function toRouteLocation(
 		...query,
 	}
 
-	const nextHash = `${(
-		hash
-		|| (keepHash && resolveHash(currentHash))
-		|| ''
-	)}`
+	// vue-router appends `hash` to the URL as is, so it needs its leading `#`.
+	const nextHash = resolveHash(hash) || (keepHash && resolveHash(currentHash)) || ''
 
 	return JSON.parse(JSON.stringify({
 		...meta,
@@ -46,7 +43,7 @@ export function toRouteLocation(
 				},
 		replace: !!(meta.replace ?? type === 'replace'),
 		query: nextQuery,
-		hash: nextHash || undefined,
+		hash: nextHash ? `#${nextHash}` : undefined,
 	}))
 }
 
@@ -57,7 +54,7 @@ export function toLocation(
 		path: current.path,
 		params: current.params,
 		query: current.query,
-		hash: current.hash,
+		hash: resolveHash(current.hash) || undefined,
 		meta: {
 			location: current,
 		},

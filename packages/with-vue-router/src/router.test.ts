@@ -98,6 +98,21 @@ describe('createRouter', () => {
 			vueRouter.back()
 			await vi.waitFor(() => expect(vueRouter.currentRoute.value.path).toBe('/'))
 		})
+
+		it('should prefix the hash with #', () => {
+			expect(router.resolve({ to: '/other', hash: 'section' })).toBe('/other#section')
+			expect(router.resolve({ to: '/other', hash: '#section' })).toBe('/other#section')
+		})
+
+		it('should keep the current hash', async () => {
+			await vueRouter.push('/other?page=1#section')
+
+			router.go({ type: 'replace', query: { page: 2 }, keepQuery: true, keepHash: true })
+			await vi.waitFor(() => expect(vueRouter.currentRoute.value.query).toEqual({ page: '2' }))
+
+			expect(vueRouter.currentRoute.value.fullPath).toBe('/other?page=2#section')
+			expect(router.getLocation().hash).toBe('section')
+		})
 	})
 
 	describe('blocker (route leave)', () => {
