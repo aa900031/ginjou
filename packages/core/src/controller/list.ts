@@ -812,6 +812,7 @@ export function toRouterGoParams<
 
 	return {
 		type: RouterGoType.Replace,
+		keepHash: true,
 		keepQuery: true,
 		query: Object.fromEntries([
 			[

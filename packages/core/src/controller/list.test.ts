@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { RouterGoType } from '../router'
 import { createSetFiltersFn, createSetSortersFn, getInitialPage, SetFilterBehavior, toRouterGoParams } from './list'
 
 describe('list', () => {
@@ -209,6 +210,9 @@ describe('list', () => {
 				sorters: [...sorters],
 				filters: [...filters],
 			})).toMatchObject({
+				type: RouterGoType.Replace,
+				keepQuery: true,
+				keepHash: true,
 				query: {
 					current: '2',
 					sorters: JSON.stringify(sorters),

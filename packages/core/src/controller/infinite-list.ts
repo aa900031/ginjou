@@ -142,6 +142,7 @@ export function toRouterGoParams(
 	return {
 		type: RouterGoType.Replace,
 		keepQuery: true,
+		keepHash: true,
 		query: Object.fromEntries([
 			[
 				resolveQueryField('perPage', syncRouteFromProp),
