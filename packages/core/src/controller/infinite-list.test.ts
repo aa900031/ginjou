@@ -114,6 +114,7 @@ describe('toRouterGoParams', () => {
 		})).toEqual({
 			type: RouterGoType.Replace,
 			keepQuery: true,
+			keepHash: true,
 			query: {
 				perPage: 20,
 				sorters: JSON.stringify(sorters),
@@ -144,6 +145,7 @@ describe('toRouterGoParams', () => {
 		})).toEqual({
 			type: RouterGoType.Replace,
 			keepQuery: true,
+			keepHash: true,
 			query: {
 				limit: 20,
 				sort: 'sort:1',
