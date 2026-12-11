@@ -1,5 +1,5 @@
-import { customExports } from '@aa900031/tsdown-config'
-import { defineConfig } from 'tsdown'
+import { defineConfig } from 'vite-plus/pack'
+import { customExports } from './custom-exports.mjs'
 
 export const DEFAULT_CONFIG = defineConfig({
 	format: ['esm', 'cjs'],

@@ -16,36 +16,29 @@
 	"sideEffects": false,
 	"exports": {
 		".": {
-			"types": "./dist/types.d.mts",
-			"import": "./dist/module.mjs",
-			"require": "./dist/module.cjs"
+			"types": "./.nuxt/module-builder/types.d.mts",
+			"import": "./src/module.ts"
 		}
 	},
-	"main": "./dist/module.mjs",
-	"types": "./dist/types.d.mts",
-	"typesVersions": {
-		"*": {
-			".": [
-				"./dist/types.d.mts"
-			]
-		}
-	},
+	"main": "./src/module.ts",
 	"files": [
 		"dist"
 	],
 	"publishConfig": {
-		"access": "public"
+		"access": "public",
+		"main": "./dist/module.mjs",
+		"types": "./dist/types.d.mts",
+		"exports": {
+			".": {
+				"types": "./dist/types.d.mts",
+				"import": "./dist/module.mjs"
+			}
+		}
 	},
 	"scripts": {
-		"build": "run-s --silent build:prepare build:bundle",
-		"build:bundle": "nuxt-module-build build",
-		"build:prepare": "run-s --silent build:module-stub build:module-prepare",
-		"build:module-stub": "nuxt-module-build build --stub",
-		"build:module-prepare": "nuxt-module-build prepare",
-		"dev:playground": "nuxi dev playground",
-		"dev": "run-s --silent build:prepare dev:playground",
-		"typecheck": "run-s --silent build:prepare typecheck:run",
-		"typecheck:run": "vue-tsc -p tsconfig.types.json",
+		"build": "vp pack",
+		"typecheck": "nuxt-module-build prepare && vue-tsc -b --noEmit",
+		"dev": "nuxt-module-build prepare && nuxi dev playground",
 		"release": "release-it"
 	},
 	"peerDependencies": {
@@ -60,10 +53,12 @@
 	"devDependencies": {
 		"@ginjou/vite-config": "workspace:*",
 		"@nuxt/kit": "^4.7.1",
-		"@nuxt/module-builder": "^1.0.4",
+		"@nuxt/module-builder": "2.0.0-alpha.2",
 		"@nuxt/schema": "^4.7.1",
 		"@nuxt/test-utils": "^4.4.0",
 		"h3": "^1.15.11",
-		"nuxt": "^4.7.1"
+		"nuxt": "^4.7.1",
+		"tsdown": "0.23.8",
+		"vite-plus": "1.9.0"
 	}
 }

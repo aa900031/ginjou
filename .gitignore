@@ -9,7 +9,7 @@ lerna-debug.log*
 
 node_modules/
 dist/
-coverage/
+.vitest/
 
 # IDE
 .vscode/*
@@ -23,11 +23,9 @@ coverage/
 *.sln
 *.sw?
 
-.turbo/
 
 /stories/vue/public/mockServiceWorker.js
 /stories/svelte/public/mockServiceWorker.js
-/reports/junit.xml
 
 .env
 .env.*
