@@ -12,6 +12,9 @@ export default defineConfig({
 			include: [
 				'packages/*/src/**/*',
 			],
+			exclude: [
+				'**/*.bench.ts',
+			],
 		},
 		projects: [
 			'packages/*',
