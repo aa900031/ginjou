@@ -8,7 +8,7 @@
 	"scripts": {
 		"build:pkgs": "vp run --filter './packages/*' build",
 		"build:sb": "vp run --filter './stories/*' build",
-		"build:docs": "vp run --filter @ginjou/docs build",
+		"build:docs": "vp run --no-cache --filter @ginjou/docs build",
 		"preview:sb": "vp run --no-cache --filter @ginjou/storybook preview",
 		"preview:docs": "vp run --no-cache --filter @ginjou/docs preview",
 		"test": "vp test run",
