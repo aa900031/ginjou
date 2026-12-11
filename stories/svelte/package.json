@@ -12,15 +12,12 @@
 		"url": "https://github.com/aa900031/ginjou/issues"
 	},
 	"scripts": {
-		"dev": "run-s --silent dev:prepare dev:sb",
-		"dev:prepare": "msw init ./public --save",
-		"dev:sb": "storybook dev -p 6008 --no-open",
-		"build": "run-s --silent build:prepare build:sb",
-		"build:prepare": "msw init ./public --save",
-		"build:sb": "storybook build -o ../root/dist/svelte"
+		"build": "msw init ./public --save && storybook build -o ../root/dist/svelte",
+		"dev": "msw init ./public --save && storybook dev -p 6008 --no-open"
 	},
 	"devDependencies": {
 		"@ginjou/core": "workspace:^",
+		"@ginjou/storybook": "workspace:*",
 		"@ginjou/storybook-shared": "workspace:*",
 		"@ginjou/svelte": "workspace:*",
 		"@ginjou/tsconfig": "workspace:*",

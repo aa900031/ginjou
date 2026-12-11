@@ -23,7 +23,6 @@ coverage/
 *.sln
 *.sw?
 
-.turbo/
 
 /stories/vue/public/mockServiceWorker.js
 /stories/svelte/public/mockServiceWorker.js

@@ -21,6 +21,16 @@ jobs:
 
       - name: Setup
         uses: aa900031/github-actions/setup-node@main
+        with:
+          no-turbo-cache: 'true'
+
+      - name: Setup Vite+ task cache
+        uses: actions/cache@v5
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ runner.os }}-vp-task-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-vp-task-${{ github.job }}-
 
       - name: Run typecheck
         run: pnpm run typecheck:pkgs
@@ -33,6 +43,8 @@ jobs:
 
       - name: Setup
         uses: aa900031/github-actions/setup-node@main
+        with:
+          no-turbo-cache: 'true'
 
       - name: Run unit test
         run: pnpm run test --coverage --reporter=junit
@@ -60,9 +72,11 @@ jobs:
 
       - name: Setup
         uses: aa900031/github-actions/setup-node@main
+        with:
+          no-turbo-cache: 'true'
 
       - name: Run benchmark test
         uses: CodSpeedHQ/action@v5
         with:
           mode: simulation
-          run: pnpm vitest bench
+          run: pnpm bench
