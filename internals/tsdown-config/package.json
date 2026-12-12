@@ -11,6 +11,6 @@
 		"@aa900031/tsdown-config": "^0.2.2",
 		"@ginjou/tsconfig": "workspace:*",
 		"@types/node": "^24.19.4",
-		"tsdown": "^0.23.7"
+		"tsdown": "^0.23.8"
 	}
 }
