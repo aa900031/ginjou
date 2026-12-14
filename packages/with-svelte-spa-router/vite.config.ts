@@ -4,6 +4,7 @@ import { mergeConfig } from 'vite-plus/pack'
 
 export default defineConfig({
 	pack: mergeConfig(DEFAULT_CONFIG, {
+		format: ['esm'],
 		platform: 'browser',
 		entry: [
 			'src/index.ts',
