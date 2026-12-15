@@ -32,6 +32,18 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-vp-task-${{ github.job }}-
 
+      # Vite Task never evicts entries (voidzero-dev/vite-task#251), so every restore-and-save adds to the archive.
+      - name: Clean Vite+ task cache over limit
+        env:
+          LIMIT_MB: 50
+        run: |
+          # The folder is missing when no cache was restored.
+          size=$(du -sm node_modules/.vite/task-cache 2>/dev/null | cut -f1)
+          if [ "${size:-0}" -gt "$LIMIT_MB" ]; then
+            echo "Vite+ task cache is ${size} MB, over ${LIMIT_MB} MB: cleaning"
+            pnpm exec vp cache clean
+          fi
+
       - name: Run typecheck
         run: pnpm run typecheck:pkgs
 
