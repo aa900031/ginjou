@@ -1,5 +1,5 @@
 {
-	"name": "@ginjou/tsdown-config",
+	"name": "@ginjou/pack-config",
 	"type": "module",
 	"version": "0.1.0",
 	"private": true,
@@ -8,9 +8,8 @@
 		".": "./src/index.mjs"
 	},
 	"devDependencies": {
-		"@aa900031/tsdown-config": "^0.2.2",
 		"@ginjou/tsconfig": "workspace:*",
 		"@types/node": "^24.19.4",
-		"tsdown": "^0.23.7"
+		"vite-plus": "1.9.0"
 	}
 }

@@ -4,7 +4,7 @@ This document serves as a guide for AI agents to understand and develop the Ginj
 
 ## Monorepo Structure
 
-This project is a monorepo managed by pnpm workspaces and Turbo.
+This project is a monorepo managed by pnpm workspaces and Vite+ (`vp run`).
 
 - `packages/`: Contains all the public-facing packages.
   - `core/`: The core framework-agnostic library.
@@ -40,7 +40,7 @@ To run the entire test suite:
 pnpm test
 ```
 
-Tests are written using `vitest`. Unit test files should be placed next to the file being tested (e.g., for `packages/core/src/main.ts`, the test file would be `packages/core/src/main.test.ts`).
+Tests are written using `vitest` and run with `vp test`. Unit test files should be placed next to the file being tested (e.g., for `packages/core/src/main.ts`, the test file would be `packages/core/src/main.test.ts`).
 
 ### Lint
 

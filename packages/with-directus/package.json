@@ -38,7 +38,7 @@
 		}
 	},
 	"scripts": {
-		"build": "tsdown",
+		"build": "vp pack",
 		"typecheck": "tsc -p tsconfig.types.json",
 		"release": "release-it"
 	},
@@ -54,9 +54,10 @@
 	"devDependencies": {
 		"@directus/sdk": "^25.0.1",
 		"@ginjou/core": "workspace:^",
+		"@ginjou/pack-config": "workspace:*",
 		"@ginjou/tsconfig": "workspace:*",
-		"@ginjou/tsdown-config": "workspace:*",
 		"@ginjou/vite-config": "workspace:*",
-		"@types/pluralize": "^0.0.33"
+		"@types/pluralize": "^0.0.33",
+		"vite-plus": "1.9.0"
 	}
 }

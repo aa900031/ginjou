@@ -8,8 +8,12 @@ export default defineConfig({
 		execArgv: isCI ? getV8Flags() : undefined,
 		coverage: {
 			provider: 'v8',
+			reportsDirectory: '.vitest/coverage',
 			include: [
 				'packages/*/src/**/*',
+			],
+			exclude: [
+				'**/*.bench.ts',
 			],
 		},
 		projects: [
@@ -29,8 +33,5 @@ export default defineConfig({
 				},
 			},
 		],
-		outputFile: {
-			junit: './reports/junit.xml',
-		},
 	},
 })

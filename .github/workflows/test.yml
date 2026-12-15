@@ -21,6 +21,28 @@ jobs:
 
       - name: Setup
         uses: aa900031/github-actions/setup-node@main
+        with:
+          no-turbo-cache: 'true'
+
+      - name: Setup Vite+ task cache
+        uses: actions/cache@v5
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ runner.os }}-vp-task-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-vp-task-${{ github.job }}-
+
+      # Vite Task never evicts entries (voidzero-dev/vite-task#251), so every restore-and-save adds to the archive.
+      - name: Clean Vite+ task cache over limit
+        env:
+          LIMIT_MB: 50
+        run: |
+          # The folder is missing when no cache was restored.
+          size=$(du -sm node_modules/.vite/task-cache 2>/dev/null | cut -f1)
+          if [ "${size:-0}" -gt "$LIMIT_MB" ]; then
+            echo "Vite+ task cache is ${size} MB, over ${LIMIT_MB} MB: cleaning"
+            pnpm exec vp cache clean
+          fi
 
       - name: Run typecheck
         run: pnpm run typecheck:pkgs
@@ -33,6 +55,8 @@ jobs:
 
       - name: Setup
         uses: aa900031/github-actions/setup-node@main
+        with:
+          no-turbo-cache: 'true'
 
       - name: Run unit test
         run: pnpm run test --coverage --reporter=junit
@@ -47,7 +71,7 @@ jobs:
         uses: codecov/test-results-action@v1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./reports/junit.xml
+          files: ./.vitest/junit/output.xml
 
   benchmark-test:
     runs-on: ubuntu-latest
@@ -60,9 +84,11 @@ jobs:
 
       - name: Setup
         uses: aa900031/github-actions/setup-node@main
+        with:
+          no-turbo-cache: 'true'
 
       - name: Run benchmark test
         uses: CodSpeedHQ/action@v5
         with:
           mode: simulation
-          run: pnpm vitest bench
+          run: pnpm bench

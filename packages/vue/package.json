@@ -38,7 +38,7 @@
 		}
 	},
 	"scripts": {
-		"build": "tsdown",
+		"build": "vp pack",
 		"typecheck": "tsc -p tsconfig.types.json",
 		"release": "release-it"
 	},
@@ -65,11 +65,12 @@
 		"vue-demi": "latest"
 	},
 	"devDependencies": {
+		"@ginjou/pack-config": "workspace:*",
 		"@ginjou/tsconfig": "workspace:*",
-		"@ginjou/tsdown-config": "workspace:*",
 		"@ginjou/vite-config": "workspace:*",
 		"@tanstack/vue-query": "^5.108.4",
 		"@testing-library/vue": "^8.1.0",
+		"vite-plus": "1.9.0",
 		"vue": "^3.5.46"
 	}
 }
